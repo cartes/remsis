@@ -1,0 +1,18 @@
+# Modules/Requests/routes
+
+## Overview
+Web and versioned API resource route definitions for Requests.
+
+## Interface
+- Web resource 'requests' -> RequestsController named 'requests.*' under ['auth', 'verified'] [web.php:resource]
+- API resource 'v1/requests' -> RequestsController named 'requests.*' under ['auth:sanctum'] [api.php:apiResource]
+
+## Invariants
+- All web routes require ['auth', 'verified'] middleware [web.php:middleware]
+- All API routes require ['auth:sanctum'] middleware and are prefixed with 'v1' (combined with 'api/' and 'api.' from RouteServiceProvider) [api.php:middleware]
+
+## Side Effects
+- Registers HTTP routes on Laravel's Route facade [web.php:Route]
+
+## Verification
+- Run: `php artisan test`
